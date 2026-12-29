@@ -5,7 +5,9 @@ const PathFinderRegistry_1 = require("./PathFinderRegistry");
 const Tileset_1 = require("@civ-clone/core-world/Tileset");
 // Everywhere any of `pathFinders` could go: `null` with none, or when one doesn't say.
 const exploredByAll = (pathFinders) => {
-    const explored = pathFinders.map((pathFinder) => pathFinder.explored());
+    const explored = pathFinders.map(
+    // One that only implements `IPathFinder` may have been written before there was an `explored`.
+    (pathFinder) => { var _a, _b; return (_b = (_a = pathFinder.explored) === null || _a === void 0 ? void 0 : _a.call(pathFinder)) !== null && _b !== void 0 ? _b : null; });
     if (explored.length === 0 || explored.includes(null)) {
         return null;
     }

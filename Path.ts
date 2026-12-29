@@ -16,7 +16,10 @@ export interface IPath extends ITileset {
 
 // Everywhere any of `pathFinders` could go: `null` with none, or when one doesn't say.
 const exploredByAll = (pathFinders: PathFinder[]): ReadonlySet<Tile> | null => {
-  const explored = pathFinders.map((pathFinder) => pathFinder.explored());
+  const explored = pathFinders.map(
+    // One that only implements `IPathFinder` may have been written before there was an `explored`.
+    (pathFinder) => pathFinder.explored?.() ?? null
+  );
 
   if (explored.length === 0 || explored.includes(null)) {
     return null;
